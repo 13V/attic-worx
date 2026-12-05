@@ -209,6 +209,24 @@ python3 scripts/build-images.py             # turns the posters into AVIF/WebP/J
 
 The reel loops without a seam: the last clip crossfades into the first clip's opening half second, and the reel starts just after it. Keep it between 8 and 14 seconds, keep the first frame a calm, readable shot (it is the poster), and keep the hero files under about 2 MB each. If the poster's look changes a lot, check the hero's `alt` text in `index.html`.
 
+### Service pages
+
+Four pages, one per service, so each can rank for its own searches (the homepage covers them all at once):
+`/attic-storage-adelaide`, `/attic-ladders-adelaide`, `/whirlybirds-solar-roof-vents-adelaide` and
+`/ceiling-insulation-adelaide`. They are **written by `scripts/service-pages.mjs`** from the homepage's own
+parts (head, header, hero, quote form, trust strip, reviews band, How much room?, Before & after, How it
+works, Recent work, the service cards, the SolarKing promo, FAQ, call to action, footer), so they look and
+behave exactly like it. Each page's own copy (title, headline, intro, what's included, FAQ, which reviews
+show) is in `PAGES` at the top of the script. The quote form opens with that page's service ticked.
+
+- **After editing `index.html` or the script**, run `node scripts/service-pages.mjs` and commit the four
+  pages with it. `--check` exits 1 if any page is out of date. Don't hand-edit the four HTML files.
+- Their hero photos are `hero-storage-*`, `hero-ladder-*`, `hero-vent-*` and `hero-insulation-*` in
+  `scripts/build-images.py` (`python3 scripts/build-images.py hero-ladder-wide` builds just one).
+- Their only styles of their own are the "Service pages" part of `styles.css` (the white feature cards and
+  the row of service cards).
+- They are in `sitemap.xml`; the homepage's service cards and footer link to them.
+
 ### SolarKing installation page
 
 `solar-king-installation.html` (served at `/solar-king-installation`) is the page Nathan texts to customers who have accepted a SolarKing quote. It carries over the old GHL site's page of the same address, with Attic Worx's own GoHighLevel form **"Solar King"** (`VE92T8z9XNzhtlDCFxgZ`) embedded as before, so submissions, the "Form Submitted" workflows and notifications in GHL work as they always did. To change the form's questions, edit that form in GHL (Sites → Forms); the page picks the change up by itself. The page is `noindex` and not in the sitemap. It loads the site's stylesheet and the same tracking, but not `main.js`.

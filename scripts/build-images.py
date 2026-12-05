@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 """Build the responsive images in assets/img from the master photos in source/photos.
 
-Run from the repo root:  python3 scripts/build-images.py
+Run from the repo root:  python3 scripts/build-images.py [variant names, to build only those]
 Needs Pillow 11.3 or newer (AVIF and WebP support built in).
 
 Each variant is cropped to a fixed aspect ratio around a vertical focus point,
 then saved as AVIF and WebP at each width, plus one JPEG fallback.
 """
+import sys
 from pathlib import Path
 from PIL import Image, ImageOps
 
@@ -42,12 +43,21 @@ VARIANTS = [
     ("work-rail",      "hatch-rail",         3 / 4,  0.50, [400, 700, 1000]),
     ("promo-solarking", "solarking",         1 / 1,  0.50, [480, 720]),  # the SolarKing video's poster
     ("promo-solarking-tall", "solarking-tall", 9 / 16, 0.50, [480, 720]),  # the phone cut's poster
+    # The service pages' heroes (scripts/service-pages.mjs): a wide crop for desktops, a tall one for phones
+    ("hero-storage-wide",    "floor-hatch-room", 16 / 9, 0.55, [800, 1280]),
+    ("hero-storage-tall",    "floor-hatch-room",  9 / 16, 0.50, [480, 720]),
+    ("hero-ladder-wide",     "ladder-folded",    16 / 9, 0.30, [800, 1280]),
+    ("hero-ladder-tall",     "ladder-hallway",    9 / 16, 0.40, [480, 720]),
+    ("hero-vent-wide",       "walkway-before",   16 / 9, 0.22, [800, 1280]),
+    ("hero-vent-tall",       "walkway-before",    9 / 16, 0.30, [480, 720]),
+    ("hero-insulation-wide", "open-floor-before", 16 / 9, 0.72, [800, 1280]),
+    ("hero-insulation-tall", "open-floor-before", 9 / 16, 0.60, [480, 720]),
 ]
 
 AVIF_Q, WEBP_Q, JPEG_Q = 52, 74, 76
 
 # Variants that need no JPEG of their own: the hero's <img> falls back to hero-wide's JPEG on every screen
-NO_JPEG = {"hero-tall"}
+NO_JPEG = {"hero-tall", "hero-storage-tall", "hero-ladder-tall", "hero-vent-tall", "hero-insulation-tall"}
 
 
 def crop_to(im, aspect, focus_y):
@@ -61,9 +71,11 @@ def crop_to(im, aspect, focus_y):
     return im.crop((0, y, w, y + nh))
 
 
-def main():
+def main(only=()):
     OUT.mkdir(parents=True, exist_ok=True)
     for name, master, aspect, focus, widths in VARIANTS:
+        if only and name not in only:
+            continue
         im = ImageOps.exif_transpose(Image.open(SRC / f"{master}.jpg")).convert("RGB")
         im = crop_to(im, aspect, focus)
         for w in widths:
@@ -82,6 +94,8 @@ def main():
         print(f"{name}: {im.width}x{im.height} -> {widths}")
 
     # Social share image (1200 x 630) from the brand photo, centred on the logo
+    if only:
+        return
     im = Image.open(SRC / "brand-ladder.jpg").convert("RGB")
     og = im.crop((0, 205, 1000, 730)).resize((1200, 630), Image.LANCZOS)
     og.save(OUT / "og-image.jpg", "JPEG", quality=82, optimize=True, progressive=True)
@@ -89,4 +103,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    main(set(sys.argv[1:]))  # names of variants to build only those, e.g. hero-ladder-wide; none: all

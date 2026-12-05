@@ -690,6 +690,9 @@ select.input {
   font-size: 0.75rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
 }
 .svc .text-link { color: var(--mint); margin-top: 4px; }
+/* Two ways on from a card: price it (the form) or read more (its own page) */
+.svc-links { display: flex; flex-wrap: wrap; gap: 4px 22px; }
+.svc-links .text-link + .text-link { color: var(--white); }
 .vent-art { width: 100%; max-width: 300px; height: auto; margin: 18px auto 0; }
 .vent-stat { display: flex; align-items: baseline; gap: 12px; }
 .vent-stat b { font-stretch: 64%; font-weight: 900; font-size: 4rem; line-height: .8; color: var(--mint); }
@@ -971,6 +974,40 @@ html.js .vanes { animation-iteration-count: infinite; } /* main.js speeds it up 
   .action-bar .btn { padding-inline: 16px; } /* keeps "Get my free quote" on one line on the narrowest phones */
 }
 
+
+/* ---------- Service pages ----------
+   attic-storage-adelaide.html and the other three (written by scripts/service-pages.mjs from index.html's
+   own parts). Everything else on them is the homepage's: these are the only parts of their own. */
+/* What's included: white cards, as the reviews are */
+.feature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 16px; }
+.feature {
+  display: grid; align-content: start; gap: 12px;
+  padding: 26px; border-radius: 18px; border: 1px solid var(--line); background: var(--white);
+}
+.feature-icon {
+  width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--mint-soft); color: var(--teal-deep);
+}
+.feature-icon .icon { width: 24px; height: 24px; }
+.feature h3 { font-stretch: 70%; font-weight: 800; text-transform: uppercase; font-size: clamp(1.4rem, 1.2rem + .6vw, 1.75rem); line-height: .95; }
+.feature p { color: var(--ink-2); }
+.feature .text-link { margin-top: 2px; }
+/* The intro can end on the homepage's line of materials, across the full width */
+.story-grid > .spec-line { grid-column: 1 / -1; margin-top: 0; }
+/* The intro's right-hand side can be a service card (the roof vents and insulation pages) */
+.compare-wrap > .svc { min-height: 420px; }
+/* The other services: the homepage's cards, in one row */
+.svc-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.svc-row .svc { grid-column: auto; grid-row: auto; min-height: 460px; }
+.svc-row .svc-vent { justify-content: space-between; }
+@media (max-width: 1000px) {
+  .svc-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .svc-row .svc:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+@media (max-width: 640px) {
+  .svc-row { grid-template-columns: minmax(0, 1fr); }
+  .svc-row .svc { min-height: 380px; }
+}
 
 /* ---------- Motion ----------
    "Drawn, then lit, then built": lines draw, plates lift off photos, words rise out of a baseline.
