@@ -44,6 +44,7 @@ const footer = cut('<footer class="site-footer">', '</footer>\n\n<div class="act
 const actionBar = cut('<div class="action-bar"', '</div>');
 const specLine = cut('<p class="spec-line"', '</p>');
 const promo = cut('<!-- SolarKing promo', '<p class="spec-line"').replace(/\s*<p class="spec-line"$/, '');
+const promoHere = promo.replace(/\s*<p class="promo-more">[\s\S]*?<\/p>/, ''); // on the solar page itself
 const card = (kind) => {
   const m = home.match(new RegExp(`<article class="svc svc-${kind}">[\\s\\S]*?</article>`));
   if (!m) throw new Error(`index.html: no svc-${kind} card`);
@@ -406,21 +407,27 @@ const PAGES = [
       lede: "We supply and install both kinds. Not sure which suits your home? Tick roof vents in the form and we'll price your options.",
       items: [
         { icon: 'wind', title: 'Whirlybirds', body: 'Turned by the breeze and the hot air rising out of the roof. Quiet, with no power to run and no maintenance.', link: ['/whirlybird-guide', 'Do whirlybirds work?'] },
-        { icon: 'check', title: 'SolarKing solar vents', body: "A brushless fan on its own solar panel. Attic Worx is on SolarKing's list of approved installers for Adelaide." },
+        { icon: 'check', title: 'SolarKing solar vents', body: "A brushless fan on its own solar panel. Attic Worx is on SolarKing's list of approved installers for Adelaide.", link: ['/solarking-solar-roof-vents-adelaide', 'More on solar roof vents'] },
         { icon: 'layers', title: 'Pair it with insulation', body: 'A vent gets hot air out of the roof. Ceiling insulation slows the heat that still reaches the ceiling. Together they do more than either alone.', link: ['/ceiling-insulation-adelaide', 'More on ceiling insulation'] },
       ],
     },
-    sections: [`<!-- SolarKing promo -->
-  <section class="band" aria-label="SolarKing solar vents video">
-    <div class="wrap">
-      ${promo}
-    </div>
-  </section>
-  <!-- /SolarKing promo -->`,
+    sections: [wide({
+        id: 'types', eyebrow: 'Know your vents', h2: 'The kinds of roof ventilation.',
+        lede: 'A roof breathes when fresh air can get in low down and hot air can get out up high. Different vents do different halves of that job.',
+        body: table(['', 'What it does', 'What drives it'], [
+          ['Eave vents', 'Let fresh air in, under the edge of the roof', 'Nothing: they feed every other vent here'],
+          ['Gable vents', 'Let air through the end walls of a gable roof', 'The breeze'],
+          ['Ridge vents', 'Let hot air out along the top of the roof', 'Hot air rising'],
+          ['Whirlybirds', 'Draw hot air out through a spinning head', 'The breeze, and hot air rising'],
+          ['Solar roof vents', 'Pull hot air out with a fan', 'A solar panel on the vent'],
+          ['Mains-powered roof fans', 'Push hot air out with a bigger fan', "Your home's power, on a switch or thermostat"],
+        ], 'We supply and install whirlybirds and SolarKing solar vents.'),
+      }),
       wide({
         id: 'compare', paper: true, eyebrow: 'Side by side', h2: 'Whirlybird or solar roof vent?',
         lede: 'Both push hot, stale air out of the roof space. They differ in how much, and when.',
-        body: ventTable,
+        body: `${ventTable}
+      <p class="after">${go('/solarking-solar-roof-vents-adelaide', 'More on SolarKing solar vents')}</p>`,
       }),
       split({
         id: 'how-many', eyebrow: 'Getting it right', h2: 'How many vents, and where?',
@@ -449,6 +456,122 @@ const PAGES = [
         <p>Put your roof type (tile or metal), one storey or two, and a rough house size in the form's notes. That's what we need to give you a real figure.</p>`,
       }),
     ],
+    others: ['storage', 'ladder', 'insulation'],
+    reviews: { feature: 'Scuba Dee', rest: ['jack tagni', 'Suzanne T', 'Peter Pazios', 'AARON HURST', 'Luke Warburton', 'Gavin Woolford', 'Sheree'], noQuote: true },
+    faqs: [
+      { q: "What's the difference between a whirlybird and a SolarKing?", a: ['A whirlybird is turned by the breeze and the hot air rising out of your roof. It needs no power and no maintenance.', "A SolarKing solar vent has a brushless fan driven by its own solar panel. SolarKing rates it at up to about 2,000 cubic metres of air an hour, and says that's 20× more than a whirlybird."] },
+      { q: 'What is the most effective roof ventilation?', a: ['The kind that gives air a way in as well as a way out. Eave vents low down and a vent near the ridge do more together than either does alone. For the most air on a hot, still day, a fan-driven vent such as a SolarKing beats a whirlybird.'] },
+      { q: 'Are whirlybirds worth it?', a: ["They make the roof space cooler and help it stay dry, for no running cost. They won't cool a room the way air-con does, and they work best above good ceiling insulation. Our <a href=\"/whirlybird-guide\">whirlybird guide</a> goes through what to expect."] },
+      { q: 'How many whirlybirds do I need?', a: ['As a guide, one for every 50 to 100 m² of ceiling, with enough eave or gable vents to let fresh air in. A 150 m² home usually comes out at two or three.'] },
+      { q: 'How much does it cost to install a whirlybird?', a: ["It depends on how many you need, whether your roof is tile or metal, and how high and steep it is. Send us those in the form and we'll price it for your home."] },
+      { q: 'Do whirlybirds let rain in?', a: ["They're made to keep rain out while air gets out, and the base is flashed and sealed to the roof. If an old one squeaks, wobbles or has stopped turning, have it looked at."] },
+      { q: 'Do whirlybirds need power?', a: ["No. There's nothing to wire up and nothing to maintain, and they're quiet."] },
+      { q: 'Do you need to see my property first?', a: ["No. We can give you a valid price and options from a few questions, and we've worked on every type of house in Adelaide."] },
+      { q: 'Can I add a vent to other work?', a: ["Yes. Pick as many services as you like in the quote form, a storage floor, a ladder, a vent or insulation, and we'll price them together."] },
+      { q: 'Which areas do you cover?', a: [AREAS] },
+    ],
+  },
+  {
+    slug: 'solarking-solar-roof-vents-adelaide',
+    kind: 'vent',
+    service: 'SolarKing solar roof vents',
+    title: 'Solar Roof Vents Adelaide | SolarKing Installers | Attic Worx',
+    description: "SolarKing solar roof vents, supplied and installed in Adelaide by an approved installer. How they work, how many you need, and what they can and can't do.",
+    hero: {
+      img: 'hero-solar',
+      alt: 'The underside of a steel roof and its timber frame, where the summer heat builds up',
+      stamp: 'Solar roof vents, Adelaide',
+      h1: ['SolarKing solar roof vents,', 'installed in Adelaide.'],
+      lede: 'A fan on your roof, run by its own solar panel. It pulls hot air out of the roof space while the sun is beating down on it, and adds nothing to your power bill.',
+    },
+    story: {
+      eyebrow: 'Solar roof vents',
+      h2: 'It works hardest when the roof is hottest.',
+      copy: [
+        "Some people call it a solar whirlybird. It sits up near the ridge like one, but it doesn't wait for the wind: a small solar panel on top drives a fan underneath.",
+        "Strong sun heats your roof and runs the fan at the same time. Once the roof space cools to about 25°C a thermostat switches the fan off, so it isn't pulling warm air out on a winter's day.",
+      ],
+      quote: 'Luke Warburton',
+      side: () => `<div class="compare-wrap shots" data-reveal>
+        ${photo('vent-roof', [468], 468, 263, 'A black SolarKing solar roof vent on a corrugated steel roof', 'A SolarKing on a corrugated steel roof')}
+        ${photo('vent-panel', [468], 468, 263, 'The solar panel on top of a SolarKing roof vent, near the ridge of a steel roof', 'Its own solar panel runs the fan')}
+      </div>`,
+    },
+    features: {
+      eyebrow: 'From order to roof',
+      h2: 'Fitted by an approved installer.',
+      lede: "Tick roof vents in the form and say you'd like solar. We'll price it from there.",
+      items: [
+        { icon: 'check', title: "On SolarKing's list", body: 'Attic Worx is one of the approved installers SolarKing lists for Adelaide.' },
+        { icon: 'wind', title: 'We supply it and fit it', body: 'We order the unit, cut the opening, seal the flashing to your roof and turn the panel to the sun.' },
+        { icon: 'layers', title: 'Pair it with insulation', body: 'The vent gets hot air out of the roof. Insulation slows the heat that still reaches your ceiling.', link: ['/ceiling-insulation-adelaide', 'More on ceiling insulation'] },
+      ],
+    },
+    sections: [`<!-- SolarKing promo -->
+  <section class="band" aria-label="SolarKing solar vents video">
+    <div class="wrap">
+      ${promoHere}
+    </div>
+  </section>
+  <!-- /SolarKing promo -->`,
+      wide({
+        id: 'numbers', paper: true, eyebrow: "The maker's figures", h2: 'The SolarKing in numbers.',
+        lede: 'What SolarKing publishes for the fan, in one place.',
+        body: `${table(['', 'What SolarKing says'], [
+          ['Air it moves', 'Up to about 2,000 m³ an hour'],
+          ['Next to a whirlybird', 'About 20 times more air'],
+          ['The panel', '42 W, on top of the vent'],
+          ['The opening', '320 mm across'],
+          ['Noise', 'Under 45 dB'],
+          ['Switches off', 'When the roof space drops to about 25°C'],
+          ['Roofs', 'Tile and metal: the flashing suits both'],
+          ['After dark', "It stops, unless you add SolarKing's plug-in power pack"],
+        ], "SolarKing's own figures for its 320mm V4 fan, read in December 2026. They're ratings, not a test of your roof.", true)}`,
+      }),
+      split({
+        id: 'how-many', eyebrow: 'Getting it right', h2: 'How many, and where?',
+        aside: `<p>Medium and large homes usually need two, by SolarKing's guide.</p>${go('/whirlybird-guide#calculator', 'Compare with whirlybirds')}`,
+        body: `        ${table(['Roof area', 'Solar vents'], [['Up to 90 m²', '1'], ['Up to 180 m²', '2'], ['Up to 270 m²', '3']], "From SolarKing's installation guide.", true)}
+        <h3>In the sun, facing north to west</h3>
+        <p>The panel wants the middle and the end of a summer's day, so SolarKing says to face it somewhere between north and west. Keep it clear of afternoon shade from trees, chimneys and the house next door.</p>
+        <h3>High up the roof</h3>
+        <p>Hot air gathers at the top, so that's where the vent goes, close to the ridge and between the rafters.</p>
+        <h3>Fresh air at the eaves</h3>
+        <p>A fan can only push out what the roof can draw in. SolarKing recommends eave vents on the cooler, shaded side of the house, above all if there's foil under your tiles.</p>`,
+      }),
+      split({
+        id: 'expect', paper: true, eyebrow: 'Fair warning', h2: "What it will and won't do.",
+        aside: `<p>Search for solar roof vents and you'll find people who love theirs and people who noticed nothing. Both can be right.</p>`,
+        body: `        <h3>What it will do</h3>
+        <ul class="ticks">
+          <li>Move hot air out of the roof on still, sunny days, when a whirlybird barely turns.</li>
+          <li>Take some of the heat off air-con ducts that run through the roof.</li>
+          <li>Keep air moving, which helps a roof space stay dry.</li>
+        </ul>
+        <h3>What it won't do</h3>
+        <ul class="crosses">
+          <li>Cool a room the way air-conditioning does.</li>
+          <li>Make up for thin or patchy ceiling insulation.</li>
+          <li>Stop the sun coming through a west-facing window.</li>
+        </ul>
+        <h3>About the big temperature drops</h3>
+        <p>SolarKing says the roof space can be 20 degrees cooler or more. Read that as the best case. Your result depends on the size and colour of the roof, the shade, and how much fresh air can get in. It's also the roof space that cools most, not the rooms below.</p>
+        <h3>If someone tells you theirs did nothing</h3>
+        <p>Ask how big the roof is, how many they fitted and whether the eaves are open. One fan on a large, sealed roof has little to work with.</p>`,
+      }),
+      split({
+        id: 'cost', eyebrow: 'Solar roof vent prices', h2: 'What changes the price.',
+        aside: `<p>You can see what the fan alone sells for online. Having it on your roof depends on these.</p>${go('#quote', 'Price a solar vent')}`,
+        body: `        <ul class="ticks">
+          <li><strong>How many:</strong> one, two or three, set by your roof area.</li>
+          <li><strong>Your roof:</strong> tile and metal are cut and sealed differently.</li>
+          <li><strong>Height and pitch:</strong> two storeys or a steep roof take more setting up.</li>
+          <li><strong>What's there now:</strong> an old whirlybird has to come off first.</li>
+          <li><strong>Extras:</strong> the power pack, and eave vents if your roof can't draw air in.</li>
+        </ul>
+        <p>Put your roof type, one storey or two, and a rough house size in the form's notes, and we'll price it for your home.</p>`,
+      }),
+    ],
     video: {
       name: 'SolarKing solar roof fans, supplied and installed in Adelaide',
       description: "A 14-second look at the SolarKing solar roof vents Attic Worx installs: a brushless fan on its own solar panel that draws hot air out of the roof space.",
@@ -457,17 +580,18 @@ const PAGES = [
       uploadDate: '2026-11-09T00:00:00+10:30',
       duration: 'PT14S',
     },
-    others: ['storage', 'ladder', 'insulation'],
-    reviews: { feature: 'Scuba Dee', rest: ['jack tagni', 'Suzanne T', 'Peter Pazios', 'AARON HURST', 'Luke Warburton', 'Gavin Woolford', 'Sheree'], noQuote: true },
+    others: ['vent', 'insulation', 'storage'],
+    reviews: { feature: 'jack tagni', rest: ['Suzanne T', 'Peter Pazios', 'AARON HURST', 'Gavin Woolford', 'Sheree', 'Riley'], noQuote: true },
     faqs: [
-      { q: "What's the difference between a whirlybird and a SolarKing?", a: ['A whirlybird is turned by the breeze and the hot air rising out of your roof. It needs no power and no maintenance.', "A SolarKing solar vent has a brushless fan driven by its own solar panel. SolarKing rates it at up to about 2,000 cubic metres of air an hour, and says that's 20× more than a whirlybird."] },
-      { q: 'Are whirlybirds worth it?', a: ["They make the roof space cooler and help it stay dry, for no running cost. They won't cool a room the way air-con does, and they work best above good ceiling insulation. Our <a href=\"/whirlybird-guide\">whirlybird guide</a> goes through what to expect."] },
-      { q: 'How many whirlybirds do I need?', a: ['As a guide, one for every 50 to 100 m² of ceiling, with enough eave or gable vents to let fresh air in. A 150 m² home usually comes out at two or three.'] },
-      { q: 'How much does it cost to install a whirlybird?', a: ["It depends on how many you need, whether your roof is tile or metal, and how high and steep it is. Send us those in the form and we'll price it for your home."] },
-      { q: 'Do whirlybirds let rain in?', a: ["They're made to keep rain out while air gets out, and the base is flashed and sealed to the roof. If an old one squeaks, wobbles or has stopped turning, have it looked at."] },
-      { q: 'Do whirlybirds need power?', a: ["No. There's nothing to wire up and nothing to maintain, and they're quiet."] },
-      { q: 'Do you need to see my property first?', a: ["No. We can give you a valid price and options from a few questions, and we've worked on every type of house in Adelaide."] },
-      { q: 'Can I add a vent to other work?', a: ["Yes. Pick as many services as you like in the quote form, a storage floor, a ladder, a vent or insulation, and we'll price them together."] },
+      { q: 'Is a solar roof vent the same as a solar whirlybird?', a: ["Yes, people use both names, and solar roof fan as well. It isn't a whirlybird in the usual sense, though. A whirlybird is turned by wind and rising heat. A solar vent has a motor and a fan."] },
+      { q: 'Do solar roof vents really work?', a: ["They move a lot of air out of a hot roof, and the maker rates this one at up to about 2,000 cubic metres an hour. The roof space feels it most. How much you notice in the rooms below depends on your insulation, your windows and whether air can get in at the eaves."] },
+      { q: 'How many solar roof vents do I need?', a: ["SolarKing's guide is one for each 90 m² of roof, so two for most medium and large homes. Tell us the house size in the form and we'll work it out with you."] },
+      { q: 'Do they work at night or on cloudy days?', a: ["The fan runs on daylight, so it does less on a dull day and stops after dark. SolarKing sells a plug-in power pack if you want it to keep going into the evening."] },
+      { q: 'Will it make the house colder in winter?', a: ["It shouldn't. A thermostat switches the fan off once the roof space drops to about 25°C, and your ceiling insulation is what holds the warmth in your rooms."] },
+      { q: 'Can a solar vent replace my old whirlybird?', a: ['SolarKing says yes. The old vent and its flashing come off, and the solar vent and its own flashing go on.'] },
+      { q: 'Does it need wiring in?', a: ["Not the fan itself. The panel and the motor are one unit on the roof, with nothing joined to your home's wiring."] },
+      { q: 'Is it noisy?', a: ['SolarKing rates it at under 45 decibels, and it sits outside, above your ceiling and insulation.'] },
+      { q: 'How much does a solar roof vent cost installed?', a: ["It depends on how many you need, tile or metal, and how high and steep the roof is. Send us those in the form and we'll price it for your home."] },
       { q: 'Which areas do you cover?', a: [AREAS] },
     ],
   },
@@ -627,7 +751,7 @@ const PAGES = [
         ${photo('vent-roof', [468], 468, 263, 'A black SolarKing solar roof vent on a corrugated steel roof', 'A SolarKing on a corrugated steel roof')}
         ${photo('vent-panel', [468], 468, 263, 'The solar panel on top of a SolarKing roof vent, near the ridge of a steel roof', 'Its own solar panel runs the fan')}
       </div>
-      <p class="after">${go('/whirlybirds-solar-roof-vents-adelaide', 'Roof vents, supplied and installed')}</p>`,
+      <p class="after">${go('/whirlybirds-solar-roof-vents-adelaide', 'Roof vents, supplied and installed')} ${go('/solarking-solar-roof-vents-adelaide', 'More on solar roof vents')}</p>`,
       }),
       split({
         id: 'winter', paper: true, eyebrow: 'All year round', h2: 'Winter, rain and noise.',
@@ -663,7 +787,7 @@ const PAGES = [
     faqs: [
       { q: 'How much difference does a whirlybird make?', a: ['Most of the change is in the roof space, which sheds heat sooner. In the rooms below it\'s smaller, and depends on your insulation, your windows and whether fresh air can get into the roof.'] },
       { q: 'What are the disadvantages of whirlybirds?', a: ['They move less air on a still day, which is often when it\'s hottest. They need air coming in at the eaves, and the bearings wear out in the end.'] },
-      { q: 'What is better than a whirlybird?', a: ['A solar roof vent moves more air when the sun is strongest. But if your ceiling insulation is thin or patchy, fixing that first will usually do more than any vent.'] },
+      { q: 'What is better than a whirlybird?', a: ['A <a href="/solarking-solar-roof-vents-adelaide">solar roof vent</a> moves more air when the sun is strongest. But if your ceiling insulation is thin or patchy, fixing that first will usually do more than any vent.'] },
       { q: 'Do whirlybirds let air in or out?', a: ['Out. Fresh air comes in lower down, through eave or gable vents and gaps in the roof.'] },
       { q: 'How many whirlybirds should a house have?', a: ['As a guide, one for every 50 to 100 m² of ceiling. That\'s two or three on a 150 m² home, along with about 0.3 m² of eave or gable vents.'] },
       { q: 'Is it worth getting a whirlybird?', a: ['If your roof space gets very hot or damp, your ceiling is insulated and air can get in at the eaves, yes: it runs for nothing. If the ceiling isn\'t insulated, start there.'] },
@@ -763,6 +887,7 @@ const PAGES = [
     faqs: [
       { q: 'What size opening does an attic ladder need?', a: ['It depends on the model. A common folding timber ladder needs a cut-out of about 550 by 1,150 mm. Concertina ladders can suit shorter openings.'] },
       { q: 'What is the best attic ladder in Australia?', a: ['There isn\'t one best ladder. Choose by ceiling height first, then the opening, then the load rating. Timber suits most homes, and aluminium suits garages.'] },
+      { q: 'What\'s the difference between an attic ladder and attic stairs?', a: ['Most people mean the same thing: a set of steps that pulls down from the ceiling and folds away. Fixed attic stairs are a real staircase. They take up floor space in the room below, and they suit a room you live in rather than a storage space.'] },
       { q: 'Can I put an attic ladder in an existing opening?', a: ['Yes, if it\'s long and wide enough. If not, the opening has to be made bigger, without cutting any roof trusses.'] },
       { q: 'Do attic ladders need to touch the ground?', a: ['Yes. Both feet should sit flat on the floor with every section in a straight line. If there\'s a gap or a bend, the ladder is the wrong length.'] },
       { q: 'Are pull-down attic ladders safe?', a: ['Far safer than balancing on a step ladder, if it\'s the right height, properly fixed and used within its load rating. A handrail and a floor at the top make a big difference.'] },

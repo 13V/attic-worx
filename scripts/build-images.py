@@ -49,6 +49,8 @@ VARIANTS = [
     ("hero-ladder-wide",     "ladder-folded",    16 / 9, 0.30, [800, 1280]),
     ("hero-ladder-tall",     "ladder-hallway",    9 / 16, 0.40, [480, 720]),
     ("hero-vent-wide",       "walkway-before",   16 / 9, 0.22, [800, 1280]),
+    ("hero-solar-wide",      "open-floor-after", 16 / 9, 0.06, [800, 1280]),
+    ("hero-solar-tall",      "open-floor-after",  9 / 16, 0.10, [480, 720]),
     ("hero-vent-tall",       "walkway-before",    9 / 16, 0.30, [480, 720]),
     ("hero-insulation-wide", "open-floor-before", 16 / 9, 0.72, [800, 1280]),
     ("hero-insulation-tall", "open-floor-before", 9 / 16, 0.60, [480, 720]),
@@ -69,7 +71,7 @@ VARIANTS = [
 AVIF_Q, WEBP_Q, JPEG_Q = 52, 74, 76
 
 # Variants that need no JPEG of their own: the hero's <img> falls back to hero-wide's JPEG on every screen
-NO_JPEG = {"hero-tall", "hero-storage-tall", "hero-ladder-tall", "hero-vent-tall", "hero-insulation-tall",
+NO_JPEG = {"hero-tall", "hero-storage-tall", "hero-ladder-tall", "hero-vent-tall", "hero-solar-tall", "hero-insulation-tall",
            "hero-guide-vent-tall", "hero-guide-ladder-tall"}
 
 

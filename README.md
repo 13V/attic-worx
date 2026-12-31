@@ -230,6 +230,9 @@ show) is in `PAGES` at the top of the script. The quote form opens with that pag
 
 ### Guides
 
+`/solarking-solar-roof-vents-adelaide` is a service page of its own: solar vents are searched for by name, apart from
+whirlybirds. Its figures are SolarKing's published ones, credited to them. The promo video's VideoObject is on this page only.
+
 `/whirlybird-guide` and `/attic-ladder-guide` are written by the same script (the `PAGES` entries with `guide: true`):
 the homepage's hero, form, trust strip, service cards, FAQ and footer around the sections in `article`. They answer
 questions people search for (do whirlybirds work, how many, which ladder, what size opening), and link to the service
