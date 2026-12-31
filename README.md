@@ -2,7 +2,7 @@
 
 The new one-page site for [atticworx.com.au](https://atticworx.com.au): Adelaide's roof-space specialists (attic storage floors, pull-down ladders, whirlybirds and SolarKing vents, ceiling insulation).
 
-It is plain static HTML, CSS and JavaScript: one page (`index.html`), one stylesheet (`assets/css/styles.css`) and one deferred script (`assets/js/main.js`). There is no framework and no build step, so any static host can serve it as-is. Three small Node scripts generate the page's drawings (see "The drawings" below); you only run them when you change a drawing.
+It is plain static HTML, CSS and JavaScript: one page (`index.html`), one stylesheet (`assets/css/styles.css`) and one deferred script (`assets/js/main.js`). There is no framework, and any static host can serve it as-is. The live pages load small copies of the stylesheet and script, made by `node scripts/build-assets.mjs` (see Editing). Three small Node scripts generate the page's drawings (see "The drawings" below); you only run them when you change a drawing.
 
 ## What's on the page
 
@@ -93,6 +93,7 @@ The page also pushes these to `window.dataLayer`, for GTM:
 
 ## Editing
 
+- **After changing `styles.css` or `main.js`, run `node scripts/build-assets.mjs`** and commit what it writes. The pages load the minified copies in `assets/dist/` (named by their contents, cached for a year), so an edit shows only once that has run. It writes the service pages again too.
 - **Copy** lives in `index.html`. Each section is marked with a comment (`<!-- Services -->`, `<!-- FAQ -->` and so on).
 - **Reviews:** to add one, copy the commented pattern just above `.reviews-grid` in the Reviews section and paste it into the grid (the newest can go first), changing only the quote, the initial and the name. Use real reviews only, word for word. It appears in the grid and, automatically, in the reviews band near the top. If the count changes ("90+"), update it in the hero, the reviews band and the Reviews heading.
 - **FAQ:** if you change a question, update the matching entry in the `FAQPage` JSON-LD in `<head>` so Google sees the same text.
@@ -256,7 +257,7 @@ The transfer now includes the hero reel (about 760 KiB on phones, 650 KiB on des
 
 What keeps it fast:
 
-- No frameworks. One stylesheet (about 40 KB compressed), one deferred script (about 32 KB compressed) and one font file (preloaded).
+- No frameworks. One stylesheet (about 20 KB compressed, minified), one deferred script (about 14 KB compressed, minified) and one font file (preloaded).
 - The hero poster is preloaded and painted from the first frame, under the darkness. On phones the browser takes the lede as the largest paint, so the lede doesn't animate. The reel loads only after the page's `load` event (and never with reduced motion or Save-Data); the ladder video only near its card; the promo only when played.
 - Images are AVIF/WebP sized per screen, everything below the hero is lazy-loaded, and every image has fixed dimensions.
 - The page has its full length from the first frame (nothing that changes the layout waits for the script), so nothing jumps, including when a visitor arrives on a link to a section further down.

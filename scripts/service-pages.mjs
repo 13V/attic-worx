@@ -22,6 +22,9 @@ const cut = (from, to, src = home) => {
   if (a < 0 || b < 0) throw new Error(`index.html: can't find ${from} … ${to}`);
   return src.slice(a, b + to.length);
 };
+// The stylesheet and script as index.html loads them (the names scripts/build-assets.mjs gave them)
+const cssHref = home.match(/<link rel="stylesheet" href="([^"]+)">/)[1];
+const jsSrc = home.match(/<script src="([^"]+)" defer><\/script>/)[1];
 const part = (name) => cut(`<!-- ${name} -->`, `<!-- /${name} -->`);
 
 const noscriptStyles = cut('<head>', '</head>').match(/<noscript><style>[\s\S]*?<\/style><\/noscript>/g).join('\n');
@@ -90,8 +93,8 @@ const PAGES = [
     slug: 'attic-storage-adelaide',
     kind: 'storage',
     service: 'Attic storage floors',
-    title: 'Attic Storage Adelaide | Roof Space Storage Floors | Attic Worx',
-    description: "Attic storage floors for Adelaide homes: a walk-on floor across your roof space and a pull-down ladder, usually installed in 4–5 hours. Priced online, no home visit needed.",
+    title: 'Attic Storage Adelaide | Roof Storage Floors | Attic Worx',
+    description: "A walk-on storage floor across your roof space plus a pull-down ladder, usually installed in 4–5 hours. Adelaide homes priced online, no home visit needed.",
     hero: {
       img: 'hero-storage',
       alt: 'A finished storage floor running the length of a roof space, with the open manhole in the middle',
@@ -149,8 +152,8 @@ const PAGES = [
     slug: 'attic-ladders-adelaide',
     kind: 'ladder',
     service: 'Pull-down attic ladders',
-    title: 'Attic Ladders Adelaide | Pull-Down Ladders Installed | Attic Worx',
-    description: 'Pull-down attic ladders supplied and fitted to your manhole across Adelaide, in the garage, hallway or laundry. Priced online from a few questions, no home visit needed.',
+    title: 'Attic Ladders Adelaide | Pull-Down Ladders | Attic Worx',
+    description: 'Pull-down attic ladders fitted to your manhole across Adelaide, in the garage, hallway or laundry. Get a free price online, no home visit needed.',
     hero: {
       img: 'hero-ladder',
       alt: 'A timber pull-down attic ladder fitted to a ceiling hatch',
@@ -205,8 +208,8 @@ const PAGES = [
     slug: 'whirlybirds-solar-roof-vents-adelaide',
     kind: 'vent',
     service: 'Whirlybirds and SolarKing solar roof vents',
-    title: 'Whirlybirds & Solar Roof Vents Adelaide | SolarKing | Attic Worx',
-    description: 'Whirlybird and SolarKing solar roof vents supplied and installed across Adelaide. Push trapped heat out of your roof so your air-con works less. Free online quote.',
+    title: 'Whirlybirds & Solar Roof Vents Adelaide | Attic Worx',
+    description: 'Whirlybirds and SolarKing solar roof vents, installed across Adelaide. Push trapped heat out of the roof so your air-con works less. Free online quote.',
     hero: {
       img: 'hero-vent',
       alt: 'Timber roof trusses under a metal roof, where the heat builds up in summer',
@@ -258,7 +261,7 @@ const PAGES = [
     kind: 'insulation',
     service: 'Ceiling insulation',
     title: 'Ceiling Insulation Adelaide | R4.0 & R5.0 Batts | Attic Worx',
-    description: 'Ceiling insulation for Adelaide homes: R4.0 and R5.0 batts, usually installed in a day, to cut the heat your home gains and loses through the ceiling. Free online quote.',
+    description: 'Ceiling insulation for Adelaide homes: R4.0 and R5.0 batts, usually installed in a day. Cut the heat gained and lost through your ceiling. Free online quote.',
     hero: {
       img: 'hero-insulation',
       alt: 'Old, uneven insulation batts between the ceiling joists of a roof space',
@@ -320,7 +323,7 @@ function build(page) {
       serviceType: page.service,
       description: page.description,
       url,
-      provider: { '@id': `${SITE}/#business` },
+      provider: { '@type': 'HomeAndConstructionBusiness', '@id': `${SITE}/#business`, name: 'Attic Worx', url: `${SITE}/`, telephone: '+61 485 065 143' },
       areaServed: { '@type': 'City', name: 'Adelaide' },
     },
     {
@@ -473,7 +476,7 @@ ${cut('<a class="proof" href="#reviews">', '</a>').replace(/^/, '        ')}
       imagesrcset="assets/img/${wide}-800.avif 800w, assets/img/${wide}-1280.avif 1280w" imagesizes="100vw">
 <link rel="preload" as="image" type="image/avif" media="(max-width: 960px)" fetchpriority="high"
       imagesrcset="assets/img/${tall}-480.avif 480w, assets/img/${tall}-720.avif 720w" imagesizes="100vw">
-<link rel="stylesheet" href="assets/css/styles.css">
+<link rel="stylesheet" href="${cssHref}">
 <script>window.AW_TRACKING = { metaPixel: '1235239581493374', gtm: 'GTM-WDL55GG4' }; window.dataLayer = window.dataLayer || [];</script>
 ${noscriptStyles}
 
@@ -509,7 +512,7 @@ ${footer}
 
 ${actionBar}
 
-<script src="assets/js/main.js" defer></script>
+<script src="${jsSrc}" defer></script>
 </body>
 </html>
 `;
