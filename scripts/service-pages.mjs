@@ -11,7 +11,8 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 
 const SITE = 'https://atticworx.com.au';
-const AREAS = "We're based in Marion and install across Adelaide, including the southern and western suburbs, the Adelaide Hills, Mount Barker, Gawler and the Barossa.";
+// The homepage's own answer. Naming suburbs or regions here waits for Nathan (the owner) to confirm the list.
+const AREAS = "We're based in Marion and install across Adelaide.";
 const home = readFileSync('index.html', 'utf8');
 
 /* ---------- Parts of the homepage ---------- */
@@ -194,7 +195,7 @@ const PAGES = [
     faqs: [
       { q: 'Do you need to see my property first?', a: ["No. We can give you a valid price and options from a few questions, and we've worked on every type of house in Adelaide.", 'If you accept the price, we can often quote and install on the same day.'] },
       { q: 'Where can you fit an attic ladder?', a: ['Where your manhole is: we fit ladders in garages, hallways and laundries. Tell us where yours is in the quote form and we price it from there.'] },
-      { q: 'How long does it take?', a: ['A ladder on its own usually takes a few hours. A standard ladder and storage floor together take around 4–5 hours.'] },
+      { q: 'How long does it take?', a: ['A standard ladder and storage floor together take around 4–5 hours, and same-day installs are available.'] },
       { q: 'What ladders do you use?', a: ['We offer a range of carefully selected, quality attic ladders. For storage floors we use framing timber and 19mm termite-treated particleboard.'] },
       { q: 'Do I need council approval?', a: ["No. Using your roof space for storage doesn't need council approval. We don't alter any structural elements."] },
       { q: 'Which areas do you cover?', a: [AREAS] },
@@ -280,7 +281,7 @@ const PAGES = [
     features: {
       eyebrow: 'R4.0 or R5.0?',
       h2: 'Choose the batts that suit your home.',
-      lede: "The R-value measures how well a batt resists heat flow: the higher the number, the better it insulates. We'll price both so you can compare.",
+      lede: "The R-value measures how well a batt resists heat flow: the higher the number, the better it insulates. Want to compare the two? Say so in the form's notes.",
       items: [
         { icon: 'layers', title: 'R4.0 batts', body: 'A solid upgrade for most ceilings, laid between the joists to slow the heat coming through.' },
         { icon: 'layers', title: 'R5.0 batts', body: 'Thicker batts with more resistance to heat flow, for the most comfort from your ceiling.' },
@@ -291,7 +292,7 @@ const PAGES = [
     others: ['storage', 'ladder', 'vent'],
     reviews: { feature: 'jack tagni', rest: ['Ruth', 'Sheree', 'Steve and carol Martin', 'Mikayla Tatarelli', 'Simi Dhaliwal', 'Peter Pazios', 'Riley'] },
     faqs: [
-      { q: 'Which R-value should I choose?', a: ["We install R4.0 and R5.0 batts. The higher the R-value, the more the batt resists heat flow. Tell us about your home in the quote form and we'll price both so you can compare."] },
+      { q: 'Which R-value should I choose?', a: ["We install R4.0 and R5.0 batts. The higher the R-value, the more the batt resists heat flow. Tell us about your home in the quote form, and say so in the notes if you'd like to compare the two."] },
       { q: 'How long does it take?', a: ['Ceiling insulation is usually installed in a day.'] },
       { q: 'Do you need to see my property first?', a: ["No. We can give you a valid price and options from a few questions, and we've worked on every type of house in Adelaide."] },
       { q: 'Can I get a price for more than one service?', a: ["Yes. Pick as many services as you like in the quote form, insulation, a roof vent, a storage floor or a ladder, and we'll price them together."] },
