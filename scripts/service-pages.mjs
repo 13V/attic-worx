@@ -273,7 +273,7 @@ const PAGES = [
         'Heat moves through your ceiling both ways: down from a hot roof in summer, and up and out of your rooms in winter. Gaps and old, flattened batts let more of it through.',
         'We lay new R4.0 or R5.0 batts between the ceiling joists, usually in a day, so your home holds its temperature and your heating and cooling do less work.',
       ],
-      quote: 'Craig Smith',
+      quote: 'Gavin Woolford',
       side: () => `<div class="compare-wrap" data-reveal>
         ${card('insulation')}
       </div>`,
