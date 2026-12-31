@@ -52,12 +52,25 @@ VARIANTS = [
     ("hero-vent-tall",       "walkway-before",    9 / 16, 0.30, [480, 720]),
     ("hero-insulation-wide", "open-floor-before", 16 / 9, 0.72, [800, 1280]),
     ("hero-insulation-tall", "open-floor-before", 9 / 16, 0.60, [480, 720]),
+    # Frames of the client's own clips, cropped clear of the captions: the SolarKing on a roof, and the ladder
+    # coming down in three steps (roof vents and ladder pages, and the two guides)
+    ("vent-roof",      "solarking-roof",    16 / 9,  0.50, [468]),
+    ("vent-panel",     "solarking-panel",   16 / 9,  0.50, [468]),
+    ("ladder-step-1",  "ladder-step-1",      3 / 4,  0.50, [360, 528]),
+    ("ladder-step-2",  "ladder-step-2",      3 / 4,  0.50, [360, 528]),
+    ("ladder-step-3",  "ladder-step-3",      3 / 4,  1.00, [360, 528]),
+    # The guides' heroes
+    ("hero-guide-vent-wide",   "walkway-after",  16 / 9, 0.20, [800, 1280]),
+    ("hero-guide-vent-tall",   "walkway-after",   9 / 16, 0.30, [480, 720]),
+    ("hero-guide-ladder-wide", "hatch-rail",     16 / 9, 0.60, [800, 1280]),
+    ("hero-guide-ladder-tall", "ladder-garage",   9 / 16, 0.30, [480, 720]),
 ]
 
 AVIF_Q, WEBP_Q, JPEG_Q = 52, 74, 76
 
 # Variants that need no JPEG of their own: the hero's <img> falls back to hero-wide's JPEG on every screen
-NO_JPEG = {"hero-tall", "hero-storage-tall", "hero-ladder-tall", "hero-vent-tall", "hero-insulation-tall"}
+NO_JPEG = {"hero-tall", "hero-storage-tall", "hero-ladder-tall", "hero-vent-tall", "hero-insulation-tall",
+           "hero-guide-vent-tall", "hero-guide-ladder-tall"}
 
 
 def crop_to(im, aspect, focus_y):

@@ -18,7 +18,7 @@ In order, top to bottom. The page alternates "in the roof" (dark bands) and "in 
 7. **How it works** (`#how`): three steps. The line through them is a folding attic ladder that swings down as each step lights. Wide screens have a sticky panel beside the steps showing each step's drawing; narrower screens show each drawing under its step.
 8. **Before and after** (`#results`): three real jobs as still pairs (never a drag slider). The before sits muted, the after lit, and a work light passes once from one to the other as the pair scrolls in. Tabs switch jobs.
 9. **Recent work** (`#work`): ten photos. On wide screens with motion the section holds still while the photos run sideways, and a warm work light travels along them. Elsewhere it's a swipe strip. It opens with a link to the Facebook page and ends with a quote button.
-10. **Reviews, FAQ, final call to action, footer.**
+10. **Reviews, Guides (`#guides`: four cards to the two guides, what to store and R-values), FAQ, final call to action, footer.**
 11. **Mobile action bar:** Call and Get my free quote buttons stay at the bottom of the screen on phones and tablets. They step aside while the hero buttons or the form are on screen.
 
 ## Before going live
@@ -227,6 +227,18 @@ show) is in `PAGES` at the top of the script. The quote form opens with that pag
 - Their only styles of their own are the "Service pages" part of `styles.css` (the white feature cards and
   the row of service cards).
 - They are in `sitemap.xml`; the homepage's service cards and footer link to them.
+
+### Guides
+
+`/whirlybird-guide` and `/attic-ladder-guide` are written by the same script (the `PAGES` entries with `guide: true`):
+the homepage's hero, form, trust strip, service cards, FAQ and footer around the sections in `article`. They answer
+questions people search for (do whirlybirds work, how many, which ladder, what size opening), and link to the service
+pages. The whirlybird calculator's sums are in `VENT_CALC` and match the table under it. When a guide's advice
+changes, change `UPDATED` and the byline. Prices, warranty, licence, areas covered and how much weight a floor can
+hold are left out on purpose until the owner confirms them.
+
+The shared pieces for longer sections (`split`, `wide`, `table`, `photo`, `ladderSteps`) are near the top of the script.
+The ladder frames and SolarKing photos are frames of the client's own videos (`ladder-step-*`, `vent-*`).
 
 ### SolarKing installation page
 

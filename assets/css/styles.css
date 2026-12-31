@@ -1009,6 +1009,92 @@ html.js .vanes { animation-iteration-count: infinite; } /* main.js speeds it up 
   .svc-row .svc { min-height: 380px; }
 }
 
+/* The longer sections of the service pages and the two guides: a heading that stays beside its text */
+.deep { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: clamp(28px, 6vw, 96px); align-items: start; }
+.deep-head { display: grid; gap: 20px; justify-items: start; position: sticky; top: calc(var(--header-h) + 24px); }
+.deep-head > p:not(.eyebrow) { color: var(--ink-2); max-width: 30em; }
+.prose { display: grid; gap: 14px; color: var(--ink-2); max-width: 42em; }
+.prose h3 { color: var(--ink); font-size: clamp(1.15rem, 1.05rem + .4vw, 1.35rem); font-weight: 700; line-height: 1.2; margin-top: 16px; }
+.prose > h3:first-child { margin-top: 0; }
+.prose strong { color: var(--ink); }
+.prose :is(p, li) a, .cmp-note a, .faq-answer a { color: var(--teal-deep); font-weight: 600; text-underline-offset: 3px; }
+.ticks, .crosses, .steps { display: grid; gap: 10px; }
+.ticks li, .crosses li { position: relative; padding-left: 30px; }
+.ticks li::before, .crosses li::before { content: ""; position: absolute; left: 2px; top: .42em; }
+.ticks li::before { width: 14px; height: 7px; border: solid var(--teal); border-width: 0 0 2.5px 2.5px; rotate: -45deg; }
+.crosses li::before { width: 14px; height: 2.5px; top: .7em; border-radius: 2px; background: var(--error); }
+.steps { counter-reset: step; gap: 14px; }
+.steps li { position: relative; padding-left: 48px; counter-increment: step; min-height: 34px; }
+.steps li::before {
+  content: counter(step); position: absolute; left: 0; top: -2px; width: 34px; height: 34px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--mint-soft); color: var(--teal-deep); font-weight: 800;
+}
+.toc { display: grid; gap: 8px; }
+.toc a { color: var(--teal-deep); font-weight: 600; text-underline-offset: 4px; padding-block: 2px; }
+.deep-head > .byline { font-size: .9rem; color: var(--ink-3); }
+.shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin-top: 10px; }
+.shots-wide { max-width: 960px; margin-top: 32px; }
+.shot img { width: 100%; border-radius: var(--r-img); }
+.shot figcaption { margin-top: 8px; font-size: .9rem; color: var(--ink-3); }
+.after { margin-top: 28px; }
+/* Comparisons */
+.cmp-wrap { border: 1px solid var(--line); border-radius: 18px; background: var(--white); overflow: hidden; }
+.cmp { width: 100%; border-collapse: collapse; }
+.cmp :is(th, td) { padding: 16px 22px; text-align: left; vertical-align: top; border-top: 1px solid var(--line); }
+.cmp thead :is(th, td) { border-top: 0; background: var(--roof); color: var(--white); font-weight: 700; }
+.cmp tbody th { font-weight: 700; width: 22%; }
+.cmp tbody td { color: var(--ink-2); }
+.cmp-note { margin-top: 16px; font-size: .92rem; color: var(--ink-3); max-width: 62em; }
+/* The ladder, frame by frame */
+.frames { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; counter-reset: frame; }
+.frames li { counter-increment: frame; display: grid; align-content: start; gap: 10px; }
+.frames img { width: 100%; border-radius: var(--r-img); }
+.frames h3 { font-size: 1.2rem; font-weight: 700; margin-top: 4px; }
+.frames h3::before { content: counter(frame) ". "; color: var(--teal); }
+.frames p { color: var(--ink-2); }
+/* The whirlybird calculator */
+.calc { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: clamp(24px, 4vw, 56px); align-items: center; padding: clamp(22px, 3vw, 40px); margin-bottom: 20px; border-radius: var(--r-card); background: var(--roof); color: var(--white); }
+.calc-in label { font-weight: 700; }
+.calc-area { font-stretch: 68%; font-weight: 800; font-size: 3.2rem; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.calc input { width: 100%; height: 32px; accent-color: var(--mint); cursor: pointer; }
+.calc :focus-visible { outline-color: var(--mint); }
+.calc-out { margin: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.calc-out > div { display: grid; gap: 6px; padding-top: 14px; border-top: 1px solid var(--roof-line); align-content: space-between; }
+.calc-out dt { color: rgba(255, 255, 255, .78); font-size: .95rem; line-height: 1.3; }
+.calc-out dd { margin: 0; font-stretch: 68%; font-weight: 800; font-size: 2.4rem; line-height: 1; color: var(--mint); font-variant-numeric: tabular-nums; white-space: nowrap; }
+@media (max-width: 860px) {
+  .deep { grid-template-columns: minmax(0, 1fr); }
+  .deep-head { position: static; }
+  .calc { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 700px) {
+  /* One card per row: what's compared, then each side under its own name */
+  .cmp-wrap { border: 0; border-radius: 0; background: none; overflow: visible; }
+  .cmp, .cmp tbody { display: grid; gap: 12px; }
+  .cmp thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .cmp tr { display: grid; gap: 10px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--white); }
+  .cmp :is(th, td), .cmp tbody th { display: block; width: auto; padding: 0; border: 0; }
+  .cmp tbody th { font-size: 1.1rem; }
+  .cmp td::before { content: attr(data-label); display: block; font-size: .82rem; font-weight: 700; color: var(--teal-deep); }
+  .cmp tr { grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); }
+  .cmp tbody th { grid-column: 1 / -1; }
+  .cmp td { font-size: 1rem; line-height: 1.45; }
+  /* A table of plain numbers stays a table */
+  .cmp-num .cmp { display: table; }
+  .cmp-num .cmp tbody { display: table-row-group; }
+  .cmp-num .cmp thead { position: static; width: auto; height: auto; clip-path: none; display: table-header-group; }
+  .cmp-num .cmp tr { display: table-row; border: 0; border-radius: 0; background: none; }
+  .cmp-num .cmp :is(th, td), .cmp-num .cmp tbody th { display: table-cell; padding: 12px 10px; font-size: .95rem; line-height: 1.3; border-top: 1px solid var(--line); }
+  .cmp-num .cmp td::before { content: none; }
+  .cmp-wrap.cmp-num { border: 1px solid var(--line); border-radius: 14px; background: var(--white); overflow: hidden; }
+  .frames { grid-auto-flow: column; grid-template-columns: none; grid-auto-columns: 78%; overflow-x: auto; scroll-snap-type: x mandatory; gap: 14px; padding-bottom: 10px; }
+  .frames li { scroll-snap-align: start; }
+}
+@media (max-width: 480px) {
+  .shots { grid-template-columns: minmax(0, 1fr); }
+  .calc-out { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 /* ---------- Motion ----------
    "Drawn, then lit, then built": lines draw, plates lift off photos, words rise out of a baseline.
    Nothing bounces, nothing loops (except the whirlybird) and nothing follows the cursor.
